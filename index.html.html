@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INNOLOC CAR | Location de Voitures à Meknès</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           VARIABLES DE STYLE (DESIGN SYSTEM) & THÈMES
+           ========================================================================== */
+        :root {
+            /* Mode Clair (Configuration par défaut) */
+            --bg-color: #f8f9fa;
+            --bg-alt: #e9ecef;
+            --text-main: #212529;
+            --text-muted: #6c757d;
+            --accent: #d90429; /* Rouge sportif */
+            --accent-hover: #ef233c;
+            --card-bg: #ffffff;
+            --nav-bg: rgba(255, 255, 255, 0.85);
+            --border-color: #dee2e6;
+            --shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            --glass-blur: blur(12px);
+        }
+
+        body.dark-mode {
+            /* Mode Sombre (Activé par le script) */
+            --bg-color: #0b0f19;
+            --bg-alt: #131c2e;
+            --text-main: #f1f5f9;
+            --text-muted: #64748b;
+            --accent: #3b82f6; /* Bleu néon électrique */
+            --accent-hover: #60a5fa;
+            --card-bg: #1e293b;
+            --nav-bg: rgba(11, 15, 25, 0.85);
+            --border-color: #334155;
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* ==========================================================================
+           RÉINITIALISATION & STYLES GLOBAUX
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+                        color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        span { color: var(--accent); transition: color 0.3s; }
+
+        /* ==========================================================================
+           BARRE DE NAVIGATION (EFFET GLASSMORPHISM)
+           ========================================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 8%;
+            background: var(--nav-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            transition: padding 0.3s ease, background 0.4s ease, box-shadow 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.75rem 8%;
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            color: var(--accent);
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover i {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .theme-btn {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            color: var(--text-main);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .theme-btn:hover {
+            background: var(--bg-alt);
+            transform: scale(1.1);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        /* ==========================================================================
+           SECTION HERO (ENTÊTE AVANCÉE)
+           ========================================================================== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            background: linear-gradient(145deg, var(--bg-color) 40%, var(--bg-alt) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, var(--accent) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.08;
+            top: -150px;
+            right: -100px;
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 4.2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 650px;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--border-color);
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background-color: var(--accent);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           DESIGN DES GRID & CARTES DE LA FLOTTE
+           ========================================================================== */
+        .section-padding { padding: 120px 8% 80px; }
+        .bg-alt { background-color: var(--bg-alt); }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title h2 { font-size: 2.8rem; font-weight: 800; letter-spacing: -0.5px; }
+        .section-title p { color: var(--text-muted); margin-top: 12px; font-size: 1.1rem; }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                        box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-img-container {
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+            background: radial-gradient(circle, var(--bg-alt) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 16px;
+            padding: 10px;
+        }
+
+        .card-img-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .card-img-container img {
+            transform: scale(1.08) translateY(-5px);
+        }
+
+        .category {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            margin: 8px 0 15px;
+            font-weight: 600;
+        }
+
+        .features {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            background: var(--bg-color);
+            padding: 10px 15px;
+            border-radius: 12px;
+        }
+
+        .features li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .features li i {
+            color: var(--accent);
+        }
+
+        .price-action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .price {
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        .price span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            display: inline-block;
+            margin-left: 2px;
+        }
+
+        .btn-book {
+            background: var(--text-main);
+            color: var(--card-bg);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: background 0.3s, transform 0.3s, color 0.3s;
+        }
+
+        .card:hover .btn-book {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-book:hover {
+            transform: scale(1.1) translateX(3px);
+        }
+
+        /* ==========================================================================
+           SECTION BLOCS INFORMATIONS ET CONDITIONS
+           ========================================================================== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .info-box {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+
+        .info-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-box i {
+            font-size: 2.8rem;
+            color: var(--accent);
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        .info-box h4 { margin-bottom: 15px; font-size: 1.3rem; font-weight: 600; }
+        .info-box p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; }
+
+        /* ==========================================================================
+           FOOTER / ACCORDION ADMINISTRATIVE
+           ========================================================================== */
+        footer {
+            background: var(--bg-alt);
+            padding: 80px 8% 30px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col { max-width: 450px; flex: 1 1 300px; }
+
+        .footer-col h4 {
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .footer-col p {
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 18px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+
+        .footer-col ul li i { color: var(--accent); margin-top: 4px; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ==========================================================================
+           ARCHITECTURE D'ANIMATION AU DEFILEMENT (INTERSECTION OBSERVER TECHNIQUE)
+           ========================================================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1), 
+                        transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+            will-change: transform, opacity;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.15s; }
+        .delay-2 { transition-delay: 0.3s; }
+        .delay-3 { transition-delay: 0.45s; }
+
+        /* ==========================================================================
+           RESPONSIVE REGLAGES DE VISIBILITE
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 3.2rem; }
+            .nav-links { gap: 1.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 1rem 5%; }
+            .nav-links { display: none; /* Cache les liens textes pour l'ergonomie mobile */ }
+            .hero-content h1 { font-size: 2.6rem; }
+            .hero { text-align: center; padding: 0 5%; }
+            .hero-content p { margin: 0 auto 2.5rem; }
+            .section-padding { padding: 80px 5% 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-car-side"></i> INNOLOC <span>CAR</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#flotte">La Flotte</a></li>
+            <li><a href="#conditions">Conditions</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="theme-btn" aria-label="Changer de thème">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <a href="https://wa.me/212647913734" class="btn-primary" target="_blank">
+                <i class="fa-brands fa-whatsapp"></i> Réserver Direct
+            </a>
+        </div>
+    </nav>
+
+    <header id="accueil" class="hero">
+        <div class="hero-content">
+            <h1 class="reveal">L'Excellence Automobile à <span>Meknès</span></h1>
+            <p class="reveal delay-1">Explorez la région de Fès-Meknès avec style. Service premium ouvert 24/7, kilométrage illimité et livraison de véhicules sur demande.</p>
+            <div class="hero-buttons reveal delay-2">
+                <a href="#flotte" class="btn-outline">Découvrir Notre Flotte</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="flotte" class="section-padding">
+        <div class="section-title reveal">
+            <h2>Notre Flotte <span>Économique & Compacte</span></h2>
+            <p>Profitez de véhicules récents, soigneusement révisés aux meilleurs prix du marché marocain.</p>
+        </div>
+        
+        <div class="grid-container">
+            <div class="card reveal">
+                <div class="card-img-container">
+                    <img src="https://kifalstorage.s3.amazonaws.com/new/6597d19d90854.png" alt="Dacia Sandero chez INNOLOC CAR">
+                </div>
+                <div class="card-content">
+                    <span class="category">Économique (5 Places)</span>
+                    <h3>Dacia Sandero</h3>
+                    <ul class="features">
+                        <li><i class="fa-solid fa-gauge-high"></i> Manuelle</li>
+                        <li><i class="fa-solid fa-users"></i> Confort Pro</li>
+                    </ul>
+                    <div class="price-action">
+                        <div class="price">250 <span>MAD / Jour</span></div>
+                        <a href="https://wa.me/212647913734?text=Bonjour,%20je%20souhaite%20réserver%20la%20Dacia%20Sandero%20à%20250MAD/jour." target="_blank" class="btn-book" aria-label="Réserver Dacia Sandero">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card reveal delay-1">
+                <div class="card-img-container">
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/059/022/532/small/red-renault-clio-hatchback-car-studio-shot-modern-automotive-design-free-png.png" alt="Renault Clio chez INNOLOC CAR">
+                </div>
+                <div class="card-content">
+                    <span class="category">Économique (5 Places)</span>
+                    <h3>Renault Clio</h3>
+                    <ul class="features">
+                        <li><i class="fa-solid fa-gauge-high"></i> Manuelle</li>
+                        <li><i class="fa-solid fa-star"></i> Design Moderne</li>
+                    </ul>
+                    <div class="price-action">
+                        <div class="price">275 <span>MAD / Jour</span></div>
+                        <a href="https://wa.me/212647913734?text=Bonjour,%20je%20souhaite%20réserver%20la%20Renault%20Clio%20à%20275MAD/jour." target="_blank" class="btn-book" aria-label="Réserver Renault Clio">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card reveal delay-2">
+                <div class="card-img-container">
+                    <img src="https://kifalstorage.s3.amazonaws.com/new/img/peugeot/208/principal.png" alt="Peugeot 208 chez INNOLOC CAR">
+                </div>
+                <div class="card-content">
+                    <span class="category">Compacte (5 Places)</span>
+                    <h3>Peugeot 208</h3>
+                    <ul class="features">
+                        <li><i class="fa-solid fa-gauge-high"></i> Manuelle</li>
+                        <li><i class="fa-solid fa-couch"></i> Intérieur Premium</li>
+                    </ul>
+                    <div class="price-action">
+                        <div class="price">280 <span>MAD / Jour</span></div>
+                        <a href="https://wa.me/212647913734?text=Bonjour,%20je%20souhaite%20réserver%20la%20Peugeot%20208%20à%20280MAD/jour." target="_blank" class="btn-book" aria-label="Réserver Peugeot 208">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="conditions" class="section-padding bg-alt">
+        <div class="section-title reveal">
+            <h2>Conditions de <span>Location & Conseils</span></h2>
+            <p>Une transparence totale pour un voyage en toute tranquillité à Meknès, Fès ou El Hajeb.</p>
+        </div>
+        
+        <div class="info-grid">
+            <div class="info-box reveal">
+                <i class="fa-solid fa-passport"></i>
+                <h4>Documents Obligatoires</h4>
+                <p>Original du permis de conduire valide (minimum 1 à 2 ans), passeport pour les touristes ou CNIE pour les résidents marocains.</p>
+            </div>
+            <div class="info-box reveal delay-1">
+                <i class="fa-solid fa-user-shield"></i>
+                <h4>Critère d'Âge Requis</h4>
+                <p>Avoir au moins 21 ans accomplis pour les modèles économiques (et jusqu'à 25 ans pour les catégories de véhicules supérieures).</p>
+            </div>
+            <div class="info-box reveal delay-2">
+                <i class="fa-solid fa-credit-card"></i>
+                <h4>Cautionnement Sécurisé</h4>
+                <p>Empreinte de carte bancaire au nom du conducteur principal pour le dépôt de garantie. Pensez à vérifier les plafonds de votre carte.</p>
+            </div>
+            <div class="info-box reveal delay-3">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h4>Conseil Pratique Crucial</h4>
+                <p>Inspectez le véhicule à la prise en charge (photos/vidéos). Restitution requise avec le même niveau de carburant (politique équitable).</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-col reveal">
+                <div class="logo">
+                    <i class="fa-solid fa-car-side"></i> INNOLOC <span>CAR</span>
+                </div>
+                <p style="margin-top: 15px;">INNOLOC CAR est une SARL AU enregistrée pour l'activité de location de véhicules sans chauffeur. Notre engagement est de vous fournir une expérience routière fluide, sécurisée et d'une flexibilité absolue.</p>
+            </div>
+            <div class="footer-col reveal delay-1">
+                <h4>Informations & Bureau</h4>
+                <ul>
+                    <li><i class="fa-solid fa-location-dot"></i> Point de contact : 2 Ave Zitoune, Meknès 50050, Maroc</li>
+                    <li><i class="fa-solid fa-building"></i> Siège Social : N478 Mag 8 Riad Ismailia, Meknès</li>
+                    <li><i class="fa-solid fa-phone"></i> Infoline Téléphone / WhatsApp : +212 647-913734</li>
+                    <li><i class="fa-solid fa-clock"></i> Disponibilité : Ouvert 24 heures sur 24, 7 jours sur 7</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 INNOLOC CAR. Tous droits réservés. Conçu de manière hautement stylisée.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* ==========================================================================
+               LOGIQUE DE COMMUTATION ET PERSISTANCE DU THEME (DARK / LIGHT MODE)
+               ========================================================================== */
+            const themeBtn = document.getElementById('theme-toggle');
+            const body = document.body;
+            const themeIcon = themeBtn.querySelector('i');
+
+            // Extraction de la préférence utilisateur stockée localement
+            const storedTheme = localStorage.getItem('innoloc-theme');
+            
+            if (storedTheme === 'dark') {
+                body.classList.add('dark-mode');
+                themeIcon.className = 'fa-solid fa-sun';
+            }
+
+            themeBtn.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                
+                if (body.classList.contains('dark-mode')) {
+                    themeIcon.className = 'fa-solid fa-sun';
+                    localStorage.setItem('innoloc-theme', 'dark');
+                } else {
+                    themeIcon.className = 'fa-solid fa-moon';
+                    localStorage.setItem('innoloc-theme', 'light');
+                }
+            });
+
+            /* ==========================================================================
+               DÉCHÈANCE D'ANIMATION DE SURVOL AU SCROLL (INTERSECTION OBSERVER)
+               ========================================================================== */
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const observerOptions = {
+                root: null, // Zone d'observation basée sur le viewport
+                threshold: 0.12, // Déclenche lorsque 12% du bloc apparaît
+                rootMargin: "0px 0px -40px 0px"
+            };
+
+            const revealCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // On désactive l'observation une fois exécuté pour optimiser la RAM
+                        observer.unobserve(entry.target);
+                    }
+                });
+            };
+
+            const scrollObserver = new IntersectionObserver(revealCallback, observerOptions);
+
+            revealElements.forEach(element => {
+                scrollObserver.observe(element);
+            });
+
+            /* ==========================================================================
+               COMPORTEMENT DYNAMIQUE DE LA BARRE DE NAVIGATION AU DÉPLACEMENT
+               ========================================================================== */
+            const navbar = document.querySelector('.navbar');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
